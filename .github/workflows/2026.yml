@@ -1,0 +1,41 @@
+name: Advent of Code 2026
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/2026.yml
+      - 2026/**
+  pull_request:
+    paths:
+      - .github/workflows/2026.yml
+      - 2026/**
+
+jobs:
+  build-2026:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "2026"
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT }}
+          submodules: true
+
+      - name: Install rustfmt and clippy
+        run: rustup component add rustfmt clippy
+
+      - name: Build
+        run: cargo build
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test
