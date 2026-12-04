@@ -54,7 +54,7 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        let lines = vec![
+        let lines = [
             "rgbrgbrgbr",
             "?rv",
             "o??v???y",
