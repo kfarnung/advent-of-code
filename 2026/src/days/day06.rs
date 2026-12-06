@@ -89,17 +89,27 @@ pub fn part2(contents: &str) -> (i64, i64) {
         return position_2026;
     }
 
+    let rotated = rotate_90(&grid);
+    if let Some(position_2026) = validate_grid(&rotated) {
+        return position_2026;
+    }
+
+    let rotated_180 = rotate_90(&rotated);
+    if let Some(position_2026) = validate_grid(&rotated_180) {
+        return position_2026;
+    }
+
+    let rotated_270 = rotate_90(&rotated_180);
+    if let Some(position_2026) = validate_grid(&rotated_270) {
+        return position_2026;
+    }
+
     let flipped = flip_x(&grid);
     if let Some(position_2026) = validate_grid(&flipped) {
         return position_2026;
     }
 
-    let flipped_y = flip_y(&grid);
-    if let Some(position_2026) = validate_grid(&flipped_y) {
-        return position_2026;
-    }
-
-    let rotated = rotate_90(&grid);
+    let rotated = rotate_90(&flipped);
     if let Some(position_2026) = validate_grid(&rotated) {
         return position_2026;
     }
@@ -182,14 +192,6 @@ fn flip_x(grid: &HashMap<(i64, i64), i64>) -> HashMap<(i64, i64), i64> {
     let mut flipped = HashMap::new();
     for (&(x, y), &value) in grid.iter() {
         flipped.insert((-x, y), value);
-    }
-    flipped
-}
-
-fn flip_y(grid: &HashMap<(i64, i64), i64>) -> HashMap<(i64, i64), i64> {
-    let mut flipped = HashMap::new();
-    for (&(x, y), &value) in grid.iter() {
-        flipped.insert((x, -y), value);
     }
     flipped
 }
