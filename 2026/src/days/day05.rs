@@ -7,8 +7,8 @@ pub fn part1(contents: &str) -> i64 {
     seen.iter().sum()
 }
 
-pub fn part2(_contents: &str) -> i64 {
-    let operations = parse_operations(_contents);
+pub fn part2(contents: &str) -> i64 {
+    let operations = parse_operations(contents);
     let mut seen = HashSet::new();
     operation_permutations_digits(&operations, 10000, &mut seen, 0);
     seen.iter().sum()
